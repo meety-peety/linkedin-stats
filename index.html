@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="LinkedIn Stats — daily prospecting stats" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="robots" content="noindex, nofollow" />
+  <title>LinkedIn Stats</title>
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --bg-elevated: #121214;
+      --bg-card: #18181b;
+      --bg-card-hover: #1f1f23;
+      --border: #27272a;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #0a66c2;
+      --accent-bright: #378fe9;
+      --accent-dim: rgba(10, 102, 194, 0.18);
+      --accent-glow: rgba(10, 102, 194, 0.4);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.15);
+      --gold: #eab308;
+      --gold-dim: rgba(234, 179, 8, 0.15);
+      --purple: #a855f7;
+      --purple-dim: rgba(168, 85, 247, 0.15);
+      --danger: #ef4444;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-h: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-tap-highlight-color: transparent; height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100%; min-height: 100dvh; line-height: 1.45;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .app {
+      max-width: 480px; margin: 0 auto; min-height: 100dvh;
+      display: flex; flex-direction: column; position: relative;
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 8px);
+    }
+    .header {
+      padding: 20px 20px 12px; position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(180deg, var(--bg) 70%, transparent);
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(145deg, var(--accent-bright), var(--accent));
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 0.7rem; color: var(--text-dim); font-weight: 500; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--bg-card);
+      border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-muted);
+    }
+    .icon-btn:active { background: var(--bg-card-hover); color: var(--text); }
+    .screen { display: none; padding: 0 20px 24px; flex: 1; }
+    .screen.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .date-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .date-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .date-nav { display: flex; gap: 8px; }
+    .date-nav button {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--bg-card);
+      border: 1px solid var(--border); color: var(--text-muted); font-size: 1rem;
+    }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 14px; position: relative; overflow: hidden;
+    }
+    .kpi::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .kpi.adds::after { background: var(--accent-bright); }
+    .kpi.accepted::after { background: #22c55e; }
+    .kpi.texts::after { background: var(--green); }
+    .kpi.active::after { background: var(--gold); }
+    .kpi.contacts::after { background: var(--purple); }
+    .kpi.emails::after { background: #06b6d4; }
+    .kpi.meetings { grid-column: 1 / -1; }
+    .kpi.gp::after { background: #ef4444; }
+    .kpi.yourturn::after { background: #d4a017; }
+    .gp-count { background: #16a34a !important; }
+    .gp-del { background: transparent; border: 1px solid rgba(239,68,68,.5); color: #f87171; font-size: 0.7rem; padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+    .gp-del.armed { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .gp-del:hover { background: rgba(239,68,68,.12); }
+    .gp-why { font-size: 0.75rem; color: var(--text); opacity: .85; margin-top: 3px; }
+    .pros-only { display: none !important; }
+    body.pros .pros-only { display: block !important; }
+    body.pros .main-only { display: none !important; }
+    body.pros .kpi.yourturn { grid-column: 1 / -1; }
+    .kpi.meetings::after { background: #f97316; }
+    .kpi .label { font-size: 0.68rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .kpi .value { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .kpi .hint { font-size: 0.7rem; color: var(--text-dim); margin-top: 6px; }
+    .form-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px;
+    }
+    .form-card h2 { font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--bg-elevated); border: 1px solid var(--border); outline: none;
+    }
+    .field input:focus { border-color: var(--accent-bright); }
+    .btn-primary {
+      width: 100%; padding: 14px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      color: #fff; font-weight: 700; font-size: 0.95rem;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-primary:active { opacity: 0.9; }
+    .btn-secondary {
+      width: 100%; padding: 12px; border-radius: var(--radius-sm);
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text-muted); font-weight: 600; margin-top: 8px;
+    }
+    .month-summary {
+      background: linear-gradient(135deg, var(--accent-dim), rgba(34, 197, 94, 0.08));
+      border: 1px solid rgba(10, 102, 194, 0.3); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px;
+    }
+    .month-summary h2 { font-size: 0.85rem; margin-bottom: 12px; }
+    .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .month-stat .n { font-size: 1.4rem; font-weight: 800; }
+    .month-stat .l { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; }
+    .rate-row { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted); }
+    .rate-row strong { color: var(--text); }
+    .chart {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px;
+    }
+    .chart h2 { font-size: 0.85rem; margin-bottom: 12px; }
+    .bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+    .bar {
+      width: 100%; max-width: 14px; border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+      min-height: 2px; transition: height 0.3s ease;
+    }
+    .bar-col .d { font-size: 0.55rem; color: var(--text-dim); }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .hist-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .hist-row .left { font-size: 0.85rem; font-weight: 600; }
+    .hist-row .right { font-size: 0.7rem; color: var(--text-dim); text-align: right; line-height: 1.5; }
+    .empty { text-align: center; color: var(--text-dim); padding: 32px 16px; font-size: 0.9rem; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+      transform: translateX(-50%) translateY(20px); opacity: 0;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px;
+      padding: 10px 18px; font-size: 0.85rem; font-weight: 600; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 50; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .nav {
+      position: fixed; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto;
+      height: calc(var(--nav-h) + var(--safe-bottom)); padding-bottom: var(--safe-bottom);
+      background: rgba(10,10,11,0.92); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: flex; z-index: 30;
+    }
+    .nav button {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; color: var(--text-dim); font-size: 0.65rem; font-weight: 600;
+    }
+    .nav button.active { color: var(--accent-bright); }
+    .nav svg { width: 22px; height: 22px; }
+    .settings-block { margin-bottom: 16px; }
+    .settings-block h2 { font-size: 0.85rem; margin-bottom: 8px; }
+    .settings-block p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+    #fileImport { display: none; }
+    .track-seg { margin: 14px 0 0; }
+    body.pros .brand-mark { background: #d4a017; }
+    body.pros .seg-btn.active, body.pros .cx-count { background: #d4a017; }
+
+    .pro-status { font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .st-pending { background: #3a3a3a; color: #bbb; }
+    .st-messaged { background: #d4a017; color: #111; }
+    .st-waiting { background: #3a4a5c; color: #cfe3ff; }
+    .st-replied { background: #1f9d55; color: #fff; }
+    .pro-link { color: inherit; text-decoration: none; }
+    .cx-count { background: var(--accent); color: #fff; font-weight: 800; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; }
+    .cx-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-top: 1px solid var(--border); }
+    .cx-row:first-child { border-top: none; }
+    .cx-name { font-weight: 700; font-size: 0.95rem; }
+    .cx-sub { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+    .cx-phone { font-weight: 700; font-size: 0.9rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+    .cx-empty { font-size: 0.85rem; color: var(--text-muted); padding: 6px 0; }
+
+    .seg { display: flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+    .seg-btn { flex: 1; padding: 10px; border-radius: 9px; font-weight: 700; font-size: 0.85rem; color: var(--text-dim); }
+    .seg-btn.active { background: var(--accent); color: #fff; }
+    .pnav { width: 32px; height: 32px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+    .bar-col .d { white-space: nowrap; }
+    .bar-col em { font-style: normal; font-size: 0.55rem; color: var(--text-dim); }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark">in</div>
+          <div>
+            <h1>LinkedIn Stats</h1>
+            <div class="sub">Prospecting KPIs</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btnSettings" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+      <div class="seg track-seg" id="trackSeg">
+        <button class="seg-btn active" data-track="prospects">Main</button>
+        <button class="seg-btn" data-track="pros">Professionals</button>
+      </div>
+    </header>
+
+    <section class="screen active" id="screen-today">
+      <div class="date-row">
+        <div class="date-label" id="todayLabel">Today</div>
+        <div class="date-nav">
+          <button id="prevDay" aria-label="Previous day">‹</button>
+          <button id="nextDay" aria-label="Next day">›</button>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi adds"><div class="label">People added</div><div class="value" id="kpiAdds">0</div><div class="hint">Requests sent</div></div>
+        <div class="kpi accepted"><div class="label">Requests accepted</div><div class="value" id="kpiAccepted">0</div><div class="hint" id="kpiAcceptRate">New connections</div></div>
+        <div class="kpi yourturn pros-only"><div class="label">Ready for you to chat</div><div class="value" id="kpiYourTurn">0</div><div class="hint">Accepted and waiting on you</div></div>
+        <div class="kpi texts main-only"><div class="label">Texts sent</div><div class="value" id="kpiTexts">0</div><div class="hint">Outbound messages</div></div>
+        <div class="kpi active main-only"><div class="label">Active chats</div><div class="value" id="kpiActive">0</div><div class="hint">Reciprocal replies</div></div>
+        <div class="kpi gp" style="grid-column:1 / -1;"><div class="label">Good prospects waiting for you</div><div class="value" id="kpiGP">0</div><div class="hint">People handed over for you to chat with</div></div>
+      </div>
+      <div class="form-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="margin:0;">Good prospects</h2>
+          <span class="cx-count gp-count" id="gpCount">0</span>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-dim);margin:4px 0 12px;">Tap Open chat to jump straight into the LinkedIn conversation.</p>
+        <div id="gpNote" style="display:none;font-size:0.75rem;color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
+        <div id="gpList"></div>
+      </div>
+      <div class="form-card" id="proCard" style="display:none !important;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="margin:0;">Professionals added</h2>
+          <span class="cx-count" id="proCount">0</span>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-dim);margin:4px 0 12px;">Everyone I add shows up here right away. Once they accept, I send only "Hi, how are you?" and they turn to "Your turn" for you to chat with. Never cleared.</p>
+        <div id="proList"></div>
+      </div>
+      <div class="form-card main-only">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="margin:0;">Learning from your chats</h2>
+          <span class="cx-count" id="lnCount">0</span>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-dim);margin:4px 0 12px;">Read-only study of how you talk to Good prospects, so I can learn how you close. I never message in these chats.</p>
+        <div id="lnBody"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-trends">
+      <div class="seg" id="filterSegT">
+        <button class="seg-btn active" data-f="prospects">Main</button>
+        <button class="seg-btn" data-f="pros">Professionals</button>
+        <button class="seg-btn" data-f="combined">Combined</button>
+      </div>
+      <div class="seg" id="trendSeg">
+        <button class="seg-btn active" data-mode="week">Weekly</button>
+        <button class="seg-btn" data-mode="month">Monthly</button>
+        <button class="seg-btn" data-mode="year">Yearly</button>
+      </div>
+      <div class="month-summary">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <button class="pnav" id="prevPeriod">‹</button>
+          <h2 id="periodTitle" style="margin:0;">This week</h2>
+          <button class="pnav" id="nextPeriod">›</button>
+        </div>
+        <div class="month-grid">
+          <div class="month-stat"><div class="n" id="pAdds">0</div><div class="l">Adds</div></div>
+          <div class="month-stat"><div class="n" id="pAccepted">0</div><div class="l">Accepted</div></div>
+          <div class="month-stat"><div class="n" id="pTexts">0</div><div class="l">Texts</div></div>
+          <div class="month-stat"><div class="n" id="pActive">0</div><div class="l">Active</div></div>
+        </div>
+        <div class="rate-row">
+          Accept rate: <strong id="pAcceptRate">–</strong>
+          · Reply rate: <strong id="pReplyRate">–</strong>
+          · Days logged: <strong id="pDays">0</strong>
+        </div>
+        <div class="rate-row" style="border-top:none;padding-top:4px;margin-top:4px;">
+          Days hit goal: <strong id="pHit">0</strong> · Streak: <strong id="pStreak">0 d</strong> (best <strong id="pBest">0 d</strong>)
+        </div>
+        <div class="rate-row" id="pProjection" style="border-top:none;padding-top:4px;margin-top:4px;"></div>
+      </div>
+      <div class="chart"><h2 id="chartTitle1">Adds</h2><div class="bars" id="chartA"></div></div>
+      <div class="chart"><h2 id="chartTitle2">Requests accepted</h2><div class="bars" id="chartB"></div></div>
+      <div class="chart"><h2 id="chartTitle3">Texts sent</h2><div class="bars" id="chartC"></div></div>
+      <div class="chart"><h2 id="chartTitle4">Active chats</h2><div class="bars" id="chartD"></div></div>
+      <div class="form-card"><h2>All time</h2><p id="allTime" style="font-size:0.8rem;color:var(--text-muted);"></p></div>
+    </section>
+
+    <section class="screen" id="screen-history">
+      <h2 style="font-size:0.9rem;margin-bottom:12px;">History</h2>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="screen" id="screen-settings">
+      <div class="settings-block">
+        <h2>How stats update</h2>
+        <p>View-only for you. LinkedIn Manager writes daily counts after messaging batches (also mirrored in <code>data.json</code> beside this file when on the box).</p>
+      </div>
+      <div class="settings-block">
+        <h2>Backup</h2>
+        <p>Data stays on this device (localStorage). Export regularly.</p>
+        <button class="btn-primary" id="btnExport">Export JSON</button>
+        <button class="btn-secondary" id="btnImport">Import JSON</button>
+        <input type="file" id="fileImport" accept="application/json,.json" />
+      </div>
+      <div class="settings-block">
+        <h2>Targets (optional)</h2>
+        <p>Default daily target: 10 people added. Used for month projection.</p>
+        <div class="field"><label>Daily add target</label><input type="number" min="0" id="inTarget" value="10" /></div>
+        <button class="btn-secondary" id="btnSaveTarget">Save target</button>
+        <p style="margin-top:10px;" id="projection"></p>
+      </div>
+      <div class="settings-block">
+        <h2>Danger</h2>
+        <button class="btn-secondary" id="btnClear" style="color:var(--danger);">Clear all data</button>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <button class="active" data-screen="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 16V9m4 7V7m4 9v-5"/></svg>
+        Today
+      </button>
+      <button data-screen="trends">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        Trends
+      </button>
+      <button data-screen="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        History
+      </button>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </div>
+
+<script id="pulse-data">window.PULSE_DATA = {"targetAdds": 8, "days": {"2026-10-07": {"peopleAdded": 10, "textsSent": 211, "activeChats": 36, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-10-08": {"peopleAdded": 0, "textsSent": 10, "activeChats": 7, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-09": {"peopleAdded": 8, "textsSent": 5, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-10": {"peopleAdded": 8, "textsSent": 5}, "2026-10-13": {"textsSent": 12, "peopleAdded": 8, "activeChats": 7, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-10-14": {"textsSent": 3, "peopleAdded": 8, "activeChats": 2, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-15": {"textsSent": 8, "peopleAdded": 8, "activeChats": 3, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-10-16": {"peopleAdded": 8, "textsSent": 14, "activeChats": 5, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-10-17": {"peopleAdded": 8, "textsSent": 1, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-18": {"peopleAdded": 8, "textsSent": 2, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-19": {"peopleAdded": 8, "textsSent": 1, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-20": {"peopleAdded": 8, "textsSent": 6, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-21": {"peopleAdded": 8, "textsSent": 5, "activeChats": 2, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-22": {"peopleAdded": 8, "textsSent": 9, "activeChats": 3, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-23": {"peopleAdded": 8, "textsSent": 9, "activeChats": 2, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-24": {"peopleAdded": 8, "textsSent": 13, "activeChats": 3, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-25": {"peopleAdded": 8, "textsSent": 15, "activeChats": 7, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-26": {"peopleAdded": 8, "textsSent": 6, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-28": {"peopleAdded": 10, "textsSent": 10, "activeChats": 5, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-29": {"peopleAdded": 9, "textsSent": 3, "activeChats": 2, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-30": {"peopleAdded": 7, "textsSent": 8, "activeChats": 4, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-31": {"peopleAdded": 10, "textsSent": 2, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-01": {"peopleAdded": 10, "textsSent": 8, "activeChats": 3, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-02": {"peopleAdded": 10, "textsSent": 13, "activeChats": 4, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-11-03": {"peopleAdded": 10, "textsSent": 13, "activeChats": 3, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 4}, "2026-11-04": {"peopleAdded": 10, "textsSent": 2, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-11-06": {"peopleAdded": 2, "textsSent": 14, "activeChats": 5, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-07": {"peopleAdded": 10, "textsSent": 5, "activeChats": 2, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-11-08": {"peopleAdded": 10, "textsSent": 2, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-09": {"peopleAdded": 10, "textsSent": 11, "activeChats": 5, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-10": {"peopleAdded": 6, "textsSent": 9, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 2}, "2026-11-11": {"peopleAdded": 0, "textsSent": 15, "activeChats": 2, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-11-12": {"peopleAdded": 0, "textsSent": 7, "activeChats": 1, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-13": {"textsSent": 3, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 0}, "2026-11-14": {"textsSent": 3, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 2}, "2026-11-15": {"textsSent": 6, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 2}, "2026-11-16": {"textsSent": 9, "peopleAdded": 0, "requestsAccepted": 1, "activeChats": 3}, "2026-11-17": {"textsSent": 11, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 3}, "2026-11-18": {"textsSent": 11, "peopleAdded": 0, "requestsAccepted": 1, "activeChats": 4}, "2026-11-19": {"textsSent": 15, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 3}, "2026-11-20": {"textsSent": 7, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 1}, "2026-11-21": {"textsSent": 9, "peopleAdded": 0, "requestsAccepted": 0, "activeChats": 2}, "2026-11-22": {"textsSent": 2, "activeChats": 1}, "2026-11-23": {"textsSent": 7, "activeChats": 2}, "2026-11-24": {"textsSent": 22, "peopleAdded": 10}, "2026-11-25": {"textsSent": 9, "peopleAdded": 10}, "2026-11-26": {"textsSent": 3, "peopleAdded": 10}, "2026-11-27": {"peopleAdded": 10, "textsSent": 4}}, "contacts": [{"name": "Prit Gandhi", "date": "2025-06-25", "via": "LinkedIn", "note": "Shared in LinkedIn chat"}, {"name": "Akshat Tripathi (Akay)", "date": "2025-06-01", "via": "LinkedIn", "note": "WhatsApp, shared in LinkedIn chat"}, {"date": "2026-10-09", "name": "Eben Raaj", "note": "Shared his number to call me"}], "professionals": {"targetAdds": 2, "days": {"2026-10-07": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-09": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-10": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-13": {"peopleAdded": 2, "textsSent": 1, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-14": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-15": {"peopleAdded": 2, "textsSent": 1, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 1}, "2026-10-16": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-17": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-18": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-19": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-20": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-10-21": {"peopleAdded": 2}, "2026-10-22": {"peopleAdded": 2}, "2026-10-23": {"peopleAdded": 2}, "2026-10-24": {"peopleAdded": 1}, "2026-10-25": {"peopleAdded": 1}, "2026-10-26": {"peopleAdded": 2}, "2026-10-28": {"accepted": 2, "peopleAdded": 2}, "2026-10-29": {"peopleAdded": 1}, "2026-10-30": {"peopleAdded": 2, "accepted": 1}, "2026-10-31": {"peopleAdded": 2}, "2026-11-01": {"peopleAdded": 2}, "2026-11-02": {"peopleAdded": 2}, "2026-11-03": {"peopleAdded": 2}, "2026-11-04": {"peopleAdded": 2}, "2026-11-06": {"peopleAdded": 2, "textsSent": 0, "activeChats": 0, "contactsExchanged": 0, "emailsShared": 0, "meetingsFixed": 0, "requestsAccepted": 0}, "2026-11-07": {"peopleAdded": 2}, "2026-11-08": {"peopleAdded": 2}, "2026-11-09": {"peopleAdded": 2}, "2026-11-10": {"peopleAdded": 2}, "2026-11-24": {"peopleAdded": 2}, "2026-11-25": {"peopleAdded": 2}, "2026-11-26": {"peopleAdded": 2}, "2026-11-27": {"peopleAdded": 2}}, "contacts": [{"name": "Bhumika Patel", "date": "2026-10-18", "via": "LinkedIn", "note": "You shared your email in chat (6:11 PM)"}], "people": [{"name": "Richa Laddha, CPA", "profession": "CPA / CA (India)", "city": "Mississauga", "profile": "https://www.linkedin.com/in/richa-laddha-cpa-87136a71/", "added": "2026-10-07", "status": "withdrawn"}, {"name": "Sweety Jasani, CPA", "profession": "CPA / CA (India), self-employed CA", "city": "GTA", "profile": "https://www.linkedin.com/in/sweety-jasani-cpa-0b1b82189/", "added": "2026-10-07", "status": "waiting"}, {"name": "Gurwinder B.", "profession": "Mortgage agent", "city": "GTA", "profile": "https://www.linkedin.com/in/gbsmortgages/", "added": "2026-10-09", "status": "withdrawn"}, {"name": "Bajwa CPA", "profession": "CPA / CGA firm", "city": "GTA", "profile": "https://www.linkedin.com/in/bajwa-cpa-381224199/", "added": "2026-10-09", "status": "withdrawn"}, {"name": "Sim Singh Realtor", "profession": "Realtor", "city": "Etobicoke", "profile": "https://www.linkedin.com/in/realtor-simsingh/", "added": "2026-10-10", "status": "withdrawn"}, {"name": "Jagpreet Singh Benipal", "profession": "Accountant", "city": "GTA", "profile": "https://www.linkedin.com/in/benipal-jagpreet/", "added": "2026-10-10", "status": "withdrawn"}, {"name": "Sneh Bhatia", "profession": "Tax preparer / business owner", "city": "Mississauga", "profile": "https://www.linkedin.com/in/sneh-bhatia-0293896a/", "added": "2026-10-13", "status": "withdrawn"}, {"name": "Akshit Arora", "profession": "Realtor", "city": "Brampton", "profile": "https://www.linkedin.com/in/akshitarora61/", "added": "2026-10-13", "status": "chatting", "chat": "https://www.linkedin.com/messaging/thread/2-M2MzMGMwNGMtZmEzZS00NTBjLTkzMWYtOTg0NzcyMjdjNmEzXzEwMA==/"}, {"name": "Tirath Gill", "profession": "Self-employed, founder of PP Logistics Inc.", "city": "GTA", "profile": "https://www.linkedin.com/in/tirath-gill-a285081bb/", "added": "2026-10-14", "status": "withdrawn"}, {"name": "Japinder Singh", "profession": "Realtor", "city": "Brampton", "profile": "https://www.linkedin.com/in/japinder-singh-59610422b/", "added": "2026-10-14", "status": "withdrawn"}, {"name": "Jujhar singh Dhillon", "profession": "Realtor / business owner", "city": "Brampton", "profile": "https://www.linkedin.com/in/jujhar-singh-dhillon-901b7183/", "added": "2026-10-15", "status": "withdrawn"}, {"name": "Bhumika Patel", "profession": "Mortgage agent", "city": "Brampton", "profile": "https://www.linkedin.com/in/bhumika-patel-5a9570393/", "added": "2026-10-15", "status": "messaged"}, {"name": "Prakash Brar", "profession": "Self-employed, President of Transport On Demand", "city": "Brampton", "profile": "https://www.linkedin.com/in/prakash-brar-019443204/", "added": "2026-10-16", "status": "withdrawn"}, {"name": "Ikjot Gill", "profession": "Real estate investing (multifamily) educator, self-employed", "city": "GTA", "profile": "https://www.linkedin.com/in/ikjot-gill-3267a1198/", "added": "2026-10-16", "status": "withdrawn"}, {"name": "Neena Parekh, CPA", "profession": "CPA, Manager Accounting at City of Brampton", "city": "Mississauga", "profile": "https://www.linkedin.com/in/neena-parekh-cpa-91a53117/", "added": "2026-10-17", "status": "withdrawn"}, {"name": "Andy Dudeja", "profession": "Self-employed realtor and mortgage agent (A K Empire Brokerage)", "city": "Brampton", "profile": "https://www.linkedin.com/in/andy-dudeja-545026b3/", "added": "2026-10-17", "status": "withdrawn"}, {"name": "Satinder Kaur", "profession": "Self-employed realtor (HomeLife/Miracle Realty, RE/MAX Central)", "city": "GTA", "profile": "https://www.linkedin.com/in/satinder-kaur-611782144/", "added": "2026-10-18", "status": "withdrawn"}, {"name": "Keta Shah", "profession": "Accountant, Legacy Supply Chain", "city": "Brampton", "profile": "https://www.linkedin.com/in/keta-shah-00769a160/", "added": "2026-10-18", "status": "withdrawn"}, {"name": "Ranbir Singh Dhanoa", "profession": "Mortgage broker (self-employed, DLC Keystone Financial Experts); also owns an immigration consultancy", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/ranbirdhanoa/", "added": "2026-10-19", "status": "withdrawn"}, {"name": "Amandeep Kaur", "profession": "Tax Manager at RSM Canada (works at a company)", "industry": "tax", "city": "Toronto", "profile": "https://www.linkedin.com/in/amandeep-kaur-94529476/", "added": "2026-10-19", "status": "chatting", "chat": "https://www.linkedin.com/messaging/thread/2-OWM2MDQ0NjAtN2M4OC00OWRmLWJhMDMtOTJhYjYxNDVjMTQ0XzEwMA==/"}, {"name": "Manmeet Singh", "profession": "Tax Preparer (freelance, self-employed)", "industry": "tax", "city": "Brampton", "profile": "https://www.linkedin.com/in/manmeet-singh-8478153b0/", "added": "2026-10-20", "status": "withdrawn"}, {"name": "Sukhwinder Singh", "profession": "Tax Preparer at Paragon Accounting & Financial Services (works at a company)", "industry": "tax", "city": "Brampton", "profile": "https://www.linkedin.com/in/sukhwinder-singh-a4a34a371/", "added": "2026-10-20", "status": "withdrawn"}, {"name": "Maninder Pal Singh", "profession": "RCIC immigration consultant, Reform Immigration Consultancy Inc. (likely own firm)", "industry": "immigration", "city": "Mississauga", "profile": "https://www.linkedin.com/in/maninder-pal-singh-873b30228/", "added": "2026-10-21", "status": "withdrawn"}, {"name": "Angad Singh", "profession": "Lawyer (Barrister & Solicitor), own practice The Legal Pillars P.C.", "industry": "law", "city": "Brampton", "profile": "https://www.linkedin.com/in/angad-singh-916981207/", "added": "2026-10-21", "status": "chatting"}, {"name": "Gagandeep Singh", "profession": "Mortgage Agent Level 1 at AKAL Mortgages Inc. (works at a brokerage)", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/gagandeep-singh-a9183037b/", "added": "2026-10-22", "status": "withdrawn"}, {"name": "Inderdeep Gill", "profession": "RCIC immigration consultant, Director at T&T Immigration (own firm)", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/inderdeepgills/", "added": "2026-10-22", "status": "withdrawn"}, {"name": "Pam Cheema", "profession": "Owner, Accurate Tax & Bookkeeping Services (own practice)", "industry": "tax", "city": "Brampton", "profile": "https://www.linkedin.com/in/pam-cheema-82186931/", "added": "2026-10-23", "status": "withdrawn"}, {"name": "Raj K. Gupta", "profession": "Owner, Gupta Accounting and Tax Services since 2011 (own practice)", "industry": "accounting", "city": "Mississauga", "profile": "https://www.linkedin.com/in/raj-k-gupta-a0a8471b/", "added": "2026-10-23", "status": "withdrawn"}, {"name": "Zachary Sikorski", "profession": "Principal, Sheldrake Group (insurance and succession planning for owner-managed businesses)", "industry": "insurance", "city": "", "profile": "https://www.linkedin.com/messaging/thread/2-MTk0YWJkMmUtZjE4MS00ZmE3LTljZTMtNDA5YWMxNmEwM2QwXzEwMA==/", "added": "2026-10-24", "status": "chatting"}, {"name": "Sarabjot Singh", "profession": "Director, Maple Bay Immigration Solutions (RCIC-IRB, self-employed, own practice)", "industry": "immigration", "city": "Mississauga", "profile": "https://www.linkedin.com/in/sarabjot-singh-69208464/", "added": "2026-10-24", "status": "withdrawn"}, {"name": "Brijesha Patel", "profession": "Realtor, RE/MAX Realty Specialists Inc. (employee)", "industry": "real estate", "city": "Brampton", "profile": "https://www.linkedin.com/in/brijesha-patel-a12a84259/", "added": "2026-10-25", "status": "withdrawn"}, {"name": "Sukhpreet Singh Brar", "profession": "RCIC, Director at Bright Edge Immigration Services (own practice)", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/sukhpreet-singh-brar-99844156/", "added": "2026-10-26", "status": "withdrawn"}, {"name": "Rachit Arora", "profession": "Immigration Consultant, RA Global Immigration (own practice)", "industry": "immigration", "city": "Mississauga", "profile": "https://www.linkedin.com/in/rachit-arora-175390316/", "added": "2026-10-26", "status": "withdrawn"}, {"name": "Harshdeep Grewal", "profession": "Mortgage Agent at CIBC (works at a company)", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/harshdeep-grewal-b5b53b332/", "added": "2026-10-28", "status": "employed", "accepted": "2026-10-29", "chat": "https://www.linkedin.com/messaging/thread/2-YzgxZGJlNDMtZjBhNS00NTRhLWFlNTEtNDkxZjY4YzhmMTBkXzEwMA==/"}, {"name": "Sagar Sharma, CPA, CA", "profession": "CPA, CA, owner of SSCPA Professional Corporation (taxation, bookkeeping, payroll; own practice)", "industry": "accounting", "city": "Brampton", "profile": "https://www.linkedin.com/in/sagar-sharma-cpa-ca-9827b3122/", "added": "2026-10-28", "status": "chatting", "accepted": "2026-11-10", "chat": "https://www.linkedin.com/messaging/thread/2-M2ZhNDdlNjYtYzA3OS00NWQwLTllZGEtN2U4N2U1NGFhYzFlXzEwMA==/"}, {"name": "Chanpreet Singh", "profession": "Realtor, Investor & Entrepreneur at Royal Canadian Realty, Brokerage (self-employed realtor under a brokerage)", "industry": "real estate", "city": "Mississauga", "profile": "https://www.linkedin.com/in/chanpreet-singh-5261a1262/", "added": "2026-10-29", "status": "pending"}, {"name": "Ankit Bane", "profession": "Insurance Advisor", "industry": "insurance", "city": "", "profile": "", "added": "2025-01-08", "status": "chatting", "chat": "https://www.linkedin.com/messaging/thread/2-MGU4YTUxZjEtZWNjZC00OGNmLTljYjQtNzk3YTFkZDQ0YWJiXzAxMA==/"}, {"name": "Gurpreet Singh", "profession": "Owner/Manager, SARJAS Transport (own business, transportation/logistics)", "industry": "business", "city": "Brampton", "profile": "https://www.linkedin.com/in/gurpreet-singh-09420671/", "added": "2026-10-30", "status": "pending"}, {"name": "Chhavi Marahar", "profession": "Barrister & Solicitor, Marahar Law Prof. Corp. (own practice)", "industry": "law", "city": "Brampton", "profile": "https://www.linkedin.com/in/chhavi-marahar-019411169/", "added": "2026-10-30", "status": "pending"}, {"name": "Kanwar Sierah", "profession": "RCIC, Sierah Immigration (own practice)", "industry": "immigration", "city": "Mississauga", "profile": "https://www.linkedin.com/in/kanwarsierah/", "added": "2026-10-31", "status": "pending"}, {"name": "Jigarjeet Singh", "profession": "Tax Accountant, Softron Tax Inc. (employee)", "industry": "tax", "city": "Brampton", "profile": "https://www.linkedin.com/in/jigarjeet-singh-8829ab24/", "added": "2026-10-31", "status": "pending"}, {"name": "Amanpreet Kaur", "profession": "RCIC, Founder of CRTC Immigration Services Inc. (own practice)", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/amanpreet-kaur-3696b81a0/", "added": "2026-11-01", "status": "do-not-message", "accepted": "2026-11-01", "chat": "https://www.linkedin.com/messaging/thread/2-MWFiOGViMmEtZmIwYi00NzEzLTkzMzYtZWVmMTBiYTBjMjYzXzEwMA==/"}, {"name": "Baban Virk", "profession": "Real Estate Agent, New World 2000 Realty Inc. (brokerage agent)", "industry": "real estate", "city": "Brampton", "profile": "https://www.linkedin.com/in/baban-virk-936b79428/", "added": "2026-11-01", "status": "chatting", "accepted": "2026-11-04"}, {"name": "Kunj Patel", "profession": "Mortgage Agent, Everything Mortgages (appears self-employed)", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/kunj-patel-27a464323/", "added": "2026-11-02", "status": "pending"}, {"name": "Jasmine Patel", "profession": "Barrister & Solicitor, Nanua & Ioffe Lawyers (employee)", "industry": "law", "city": "Brampton", "profile": "https://www.linkedin.com/in/jasmine-patel-b06b9915a/", "added": "2026-11-02", "status": "pending"}, {"name": "Dahlia Khaira", "profession": "RCIC, self-employed (own practice)", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/dahlia-khaira-4938259b/", "added": "2026-11-03", "status": "pending"}, {"name": "Nav Mahal, CPA, CMA", "profession": "Accountant, CPA, owner of Lexon CPA Professional Corporation (own practice)", "industry": "accounting", "city": "Greater Toronto Area", "profile": "https://www.linkedin.com/in/nav-mahal-cpa-cma-8ba39952/", "added": "2026-11-03", "status": "pending"}, {"name": "Surinder Singh", "profession": "Tax consultant, self-employed (own practice)", "industry": "tax", "city": "Brampton", "profile": "https://www.linkedin.com/in/surinder-singh-8b893220a/", "added": "2026-11-04", "status": "pending"}, {"name": "Bikramjeet Singh Aulakh", "profession": "RCIC, Managing Director of Correl Immigration (own practice)", "industry": "immigration", "city": "Mississauga", "profile": "https://www.linkedin.com/in/bikramjeet-singh-aulakh-077244a0/", "added": "2026-11-04", "status": "pending"}, {"name": "CJ Patel", "profession": "Real Estate Sales Representative at Search Realty (brokerage agent)", "industry": "real estate", "city": "Brampton", "profile": "https://www.linkedin.com/in/cj-patel-ab44441a6/", "added": "2026-11-06", "status": "pending"}, {"name": "Navneet Kaur", "profession": "RCIC-IRB, gracious immigration services (own practice)", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/navneet-kaur-rcic-irb-0aa417111/", "added": "2026-11-06", "status": "pending"}, {"name": "Jassi Dhaliwal", "status": "pending", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/jassi-dhaliwal-303590b5/", "headline": "Principal Mortgage Broker (Real Time Mortgages)", "added": "2026-11-07"}, {"name": "Harjot Singh Sandhu", "status": "pending", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/harjot-singh-sandhu-257511294/", "headline": "Mortgage Agent at Citadel Mortgages", "added": "2026-11-07"}, {"name": "Kirpal Singh", "status": "pending", "industry": "law", "city": "Brampton", "profile": "https://www.linkedin.com/in/kirpal-singh-23a9b6148/", "headline": "Barrister, Solicitor & Notary Public", "added": "2026-11-08"}, {"name": "Reshma Sharma, CPA", "status": "pending", "industry": "accounting", "city": "Brampton", "profile": "https://www.linkedin.com/in/reshma-sharma-cpa-04199a64/", "headline": "Wealth Advisor", "added": "2026-11-08"}, {"name": "Akshayee Shah", "status": "pending", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/akshayee-shah-9b51ba2a5/", "headline": "RCIC at Reyan Immigration and Citizenship Solutions Inc.", "added": "2026-11-09"}, {"name": "Jot Singh", "status": "pending", "industry": "mortgage", "city": "Mississauga", "profile": "https://www.linkedin.com/in/jot-singh-273417137/", "headline": "Mortgage Agent at Mortgage Alliance", "added": "2026-11-09"}, {"name": "Gurpreet Singh", "status": "pending", "industry": "immigration", "city": "Brampton", "profile": "https://www.linkedin.com/in/gurpreet-singh-7a138b161/", "headline": "Director at Flowertown Immigration (RCIC)", "added": "2026-11-10"}, {"name": "Dawinder S. Sandhu", "status": "pending", "industry": "mortgage", "city": "Brampton", "profile": "https://www.linkedin.com/in/dawinder-s-sandhu-18a9036b/", "headline": "Mortgage Agent", "added": "2026-11-10"}, {"name": "Tej Thakor", "status": "chatting", "industry": "real estate", "city": "", "profile": "", "headline": "Broker of Record/Owner, Royal LePage Terra Realty", "added": "2026-11-24", "messaged": "2026-11-24", "note": "Existing connection; wish reply Nov 24 (birthday). Professional flow after wish reply.", "chat": "https://www.linkedin.com/messaging/thread/2-Zjg4MjFjZWQtNDZkZS00M2QxLTg0YmMtNmQ0OWM5YThmMzdjXzAxMg==/"}, {"name": "Chris Cerar", "status": "pending", "industry": "mortgage", "city": "Mississauga", "profile": "https://www.linkedin.com/in/ccerar/", "headline": "Mortgage Agent Level 2 | Broker #12403", "added": "2026-11-24"}, {"name": "Maria Jalloh", "status": "pending", "industry": "real estate", "city": "Toronto", "profile": "https://www.linkedin.com/in/mariajalloh/", "headline": "Real Estate Sales Representative", "added": "2026-11-24"}, {"name": "Navneet Meeda", "status": "pending", "industry": "accounting", "city": "Brampton", "profile": "https://www.linkedin.com/in/navneet-meeda-ab6344185/", "headline": "Tax consultant, Manager at Meeda Accounting Professional Corporation (CPA, own firm)", "added": "2026-11-25"}, {"name": "Puja Banerjee, RCIC", "status": "pending", "industry": "immigration consulting", "city": "Toronto", "profile": "https://www.linkedin.com/in/puja-banerjee/", "headline": "RCIC, Immigration Consultant at USCA Academy (self-employed)", "added": "2026-11-25"}, {"name": "Ravi Cheema", "status": "pending", "industry": "accounting", "city": "Brampton", "profile": "https://www.linkedin.com/in/ravi-cheema-9ba772278/", "headline": "Tax Consultant, Ravi's Accurate Tax Services (own practice)", "added": "2026-11-26"}, {"name": "Arash Bakhshsoltan", "status": "pending", "industry": "mortgage", "city": "Vaughan", "profile": "https://www.linkedin.com/in/arash-bakhshsoltan-3a4223210/", "headline": "Mortgage Agent (self-employed)", "added": "2026-11-26"}, {"name": "Evan Tong", "status": "pending", "industry": "real estate", "city": "Markham", "profile": "https://www.linkedin.com/in/evan-tong-91a58b104/", "headline": "Broker at RE/MAX Excel", "added": "2026-11-27"}, {"name": "Anureet Kaur", "status": "pending", "industry": "law", "city": "Mississauga", "profile": "https://www.linkedin.com/in/anureet-kaur-04a73b2a0/", "headline": "Barrister & Solicitor, Ardent Law PC (self-employed)", "added": "2026-11-27"}], "prospects": [{"name": "Bhumika Patel", "date": "2026-10-15", "why": "Real multi-message personal conversation: UK finance and commission difficulties, bank-connections offer, resume discussion and thanks. Retained as personal chat, not qualified collaboration.", "via": "LinkedIn", "profile": "https://www.linkedin.com/in/bhumika-patel-5a9570393/", "headline": "Mortgage Agent, Affinity Mortgage Solutions Inc.", "chat": "https://www.linkedin.com/messaging/thread/2-OTZhNDZlZjQtOWY1MS00MWI4LWE5NjAtYzgwMWJiMjg3NDk2XzEwMA==/"}, {"name": "Sweety Jasani, CPA", "date": "2026-10-15", "why": "The owner's own protected chat; waiting for reply to his Oct 15 question.", "via": "LinkedIn", "profile": "https://www.linkedin.com/in/sweety-jasani-cpa-0b1b82189/", "headline": "CPA / CA (India), self-employed CA", "chat": "https://www.linkedin.com/messaging/thread/2-Njk1NjA4MjktOWUxZi00ZjM5LWFkMTktMTA3NmM2NzBlNDIwXzEwMA==/", "status": "waiting"}]}, "prospects": [{"name": "Eben Raaj", "headline": "", "city": "", "profile": "", "date": "2026-10-08", "why": "I shared his story and arranged a call; Eben agreed to call. Real collaboration discussion (style study lines 53, 77).", "chat": "https://www.linkedin.com/messaging/thread/2-MTVlNTlkMjEtYWQyYi00MmM0LTg2MmUtZDFiZTZmODRiOTg2XzAxMA==/"}, {"name": "Jagjit Singh", "date": "2026-10-15", "why": "Long personal conversation and planned Nov 6 meetup; cancelled licensing discussion, but I continued with a lighter coffee offer. Personal-chat exception; no assistant outreach.", "via": "LinkedIn", "profile": "", "headline": "Manufacturing/Design Engineer (Mechanical)", "chat": "https://www.linkedin.com/messaging/thread/2-MzM0YThmMGEtN2U5Yy00OGYxLWJjMmMtZWQ2NmZjYmY5MDM3XzAxMA==/"}, {"name": "Jay Kaushal", "date": "2026-10-23", "why": "Rapport since Oct 7; side-hustle story and side-business question sent Oct 23 14:39; later personal meetup discussion. Currently visiting India, return discussed, not established as permanently left Canada.", "via": "LinkedIn", "profile": "", "headline": "Data Analyst (LLM, GenAI, ML) at OTSI", "chat": "https://www.linkedin.com/messaging/thread/2-NTRhZWZlOWItNjkyNy00NTVkLTgwM2MtNzg4NmJjMmE3ZDIyXzAxMA==/"}, {"name": "Saurabh Bhardwaj", "date": "2026-11-01", "why": "Rapport, side-hustle story and question Nov 1 14:11; I discussed corporations and coffee, which Saurabh welcomed after settling his house.", "via": "LinkedIn", "profile": "", "headline": "AI and digital transformation", "chat": "https://www.linkedin.com/messaging/thread/2-ZGM4NDk0NTktODU4Ny00MjMwLWFlYTEtMjZjY2ZhMTFlNjI5XzAxMA==/"}, {"name": "Ashli Ben", "date": "2026-11-03", "why": "Explicitly protected as The owner's Good prospect on Nov 6; assistant must never message.", "via": "LinkedIn", "profile": "", "headline": "Operations & Software Professional | Data Analytics", "chat": "https://www.linkedin.com/messaging/thread/2-N2YxMDdiMDItMjZkMS00MjFmLWFhODUtYjc4ZGU2Y2IzNTkwXzEwMA==/"}, {"name": "Kushal Mehta", "date": "2026-11-17", "why": "Birthday-wish chat built rapport (Bombardier, data analysis/change mgmt, supply chain common ground); said 11 years in Canada, satisfied; we shared the side-hustle story and asked if he has thought about building something on the side (step e GOOD path).", "via": "LinkedIn", "profile": "", "headline": "Talks about #supply chain #digitization #data analysis #leadership", "chat": "https://www.linkedin.com/messaging/thread/2-MGNhMDlmNGItYWEyNC00MDk2LWFlM2UtNGRkNTYwZTVkMTU1XzAxMA==/"}, {"name": "Jaskaran Singh", "date": "2026-11-18", "why": "Recent grad (Sheridan), full-stack/AWS/Azure, job hunting in IT; rapport built (Mumbai engineering/supply chain, moved 2018); said Canada experience good so far (came 2022 as student, sisters here, life here more about earnings vs Punjab); we shared the side-hustle story and asked about building something on the side (step e GOOD path).", "via": "LinkedIn", "profile": "", "headline": "Full-Stack Developer | Cloud & AI Enthusiast | Solutions Engineer | Sheridan College Graduate", "chat": "https://www.linkedin.com/messaging/thread/2-MjQ0MTlhYjktNWZlZC00MTcxLTg2ZWUtNTMxMWEyMTRiZTdjXzEwMA==/"}, {"name": "Sehaj Gill", "date": "2026-11-19", "why": "Logistics coordinator (refrigerated freight), mechanical engineer; rapport built (mech eng in Mumbai, supply chain); almost 4 years in Canada, said it is good so far; we shared the side-hustle story and asked about building something on the side (step e GOOD path).", "via": "LinkedIn", "profile": "", "headline": "Logistics Coordinator | Supply Chain Management | Mechanical Engineer", "chat": "https://www.linkedin.com/messaging/thread/2-NWJmNzAxMTAtMTczYi00YzJiLWJmMDctZWY1YzZmMDI5ZTRmXzEwMA==/"}, {"name": "Gagandeep Singh Sidhu", "date": "2026-11-21", "why": "CPA candidate between jobs, aiming at forensics/litigation accounting; rapport built (credential journey); said Canada has challenges but he is navigating well, frustrated with taxes, healthcare and benefits; we shared the side-hustle story and asked about building something on the side (step e path).", "via": "LinkedIn", "profile": "", "headline": "CPA Candidate | MFAcc | CFE Candidate | Accounting & Audit", "chat": "https://www.linkedin.com/messaging/thread/2-ZWZiMTJhMTEtZWYxYy00ZjAyLThlM2UtOTI2YjU1NGEzOTg4XzEwMA==/"}, {"name": "Rajbir Kaur", "date": "2026-11-21", "why": "Wish reply (Nov 17 birthday); pharmacy assistant who left her job for personal reasons and is looking for a new pharmacy role; 3 years in Canada, no stable job yet but says her experience is good; we shared the side-hustle story and asked about building something on the side (step e GOOD path).", "via": "LinkedIn", "profile": "", "headline": "Pharmacy assistant", "chat": "https://www.linkedin.com/messaging/thread/2-NDBiNDc4YzAtMTgzMi00ZGM2LWExMWMtZTk4YmUzN2IxN2NjXzAxMA==/"}], "learning": {"lastRead": "2026-11-26T20:15-05:00", "chatsStudied": 10, "messagesStudied": 276, "daysStudied": 41, "playbookLines": 43, "latest": "No new messages from me on Nov 26; Sehaj Gill asked what he means by building on the side, an open door for the story."}};</script>
+<script>
+(function () {
+  const KEY = "li-pulse-v1";
+  const STORE = (function () {
+    try { window.localStorage.setItem("__t", "1"); window.localStorage.removeItem("__t"); window.STORE_OK = true; return window.localStorage; }
+    catch (e) { window.STORE_OK = false; const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; }
+  })();
+  const METRICS = ["peopleAdded", "textsSent", "activeChats", "contactsExchanged"];
+
+  function todayISO(d = new Date()) {
+    const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+  function parseISO(s) {
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function load() {
+    try {
+      const raw = STORE.getItem(KEY);
+      if (!raw) return { days: {}, targetAdds: 10 };
+      const data = JSON.parse(raw);
+      if (!data.days) data.days = {};
+      if (data.targetAdds == null) data.targetAdds = 10;
+      return data;
+    } catch (e) {
+      return { days: {}, targetAdds: 10 };
+    }
+  }
+  function save(data) {
+    STORE.setItem(KEY, JSON.stringify(data));
+  }
+  function emptyDay() {
+    return { peopleAdded: 0, requestsAccepted: 0, textsSent: 0, activeChats: 0, contactsExchanged: 0, emailsShared: 0, meetingsFixed: 0 };
+  }
+  let track = "prospects";
+  function V() {
+    if (track === "prospects") return data;
+    if (!data.professionals) data.professionals = { days: {}, contacts: [] };
+    if (!data.professionals.days) data.professionals.days = {};
+    if (!data.professionals.contacts) data.professionals.contacts = [];
+    if (data.professionals.targetAdds == null) data.professionals.targetAdds = data.targetAdds || 10;
+    return data.professionals;
+  }
+  function getDay(data, iso) {
+    return Object.assign(emptyDay(), data.days[iso] || {});
+  }
+
+  // ---- Permanent contacts list: merge-only, never deleted ----
+  const CX_KEY = "linkedin-pulse-contacts-permanent-v1";
+  function cxKey(c) { return String(c.name || "").trim().toLowerCase(); }
+  function cxStoreKey(t) { return (t || track) === "pros" ? CX_KEY + "-pros" : CX_KEY; }
+  function loadCx(t) { try { return JSON.parse(STORE.getItem(cxStoreKey(t)) || "[]"); } catch (e) { return []; } }
+  function mergeCx(incoming, t) {
+    const map = new Map();
+    loadCx(t).concat(incoming || []).forEach((c) => {
+      if (!c || !c.name) return;
+      const k = cxKey(c);
+      const m = Object.assign({}, map.get(k) || {}, c); delete m.phone; delete m.email;
+      map.set(k, m);
+    });
+    const list = Array.from(map.values());
+    STORE.setItem(cxStoreKey(t), JSON.stringify(list));
+    return list;
+  }
+  function escapeHTML(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+  function renderContacts() {
+    const ds = V();
+    const list = mergeCx(ds.contacts || [], track).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    ds.contacts = list;
+    const cc = $("cxCount"); if (cc) cc.textContent = list.length;
+    const el = $("cxList");
+    if (!el) return;
+    if (!list.length) { el.innerHTML = '<div class="cx-empty">No contacts exchanged yet. Names show up here as soon as someone shares their number.</div>'; return; }
+    el.innerHTML = list.map((c) => {
+      const d = c.date ? parseISO(c.date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
+      const sub = [d, c.via, c.note].filter(Boolean).map(escapeHTML).join(" · ");
+      const tel = String(c.phone || "").replace(/[^\d+]/g, "");
+      const phone = '<span class="cx-sub">In chat</span>';
+      return '<div class="cx-row"><div><div class="cx-name">' + escapeHTML(c.name) + '</div><div class="cx-sub">' + sub + '</div></div>' + phone + '</div>';
+    }).join("");
+  }
+
+  let data = load();
+  let viewDate = todayISO();
+  let viewMonth = new Date(); // month cursor for trends
+
+  const $ = (id) => document.getElementById(id);
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  function formatLabel(iso) {
+    const d = parseISO(iso);
+    const today = todayISO();
+    if (iso === today) return "Today · " + d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  }
+
+
+  const GP_HIDE_KEY = "linkedin-stats-prospects-deleted-v1";
+  function gpKey(x) { return String(x.profile || x.name || "").toLowerCase().trim(); }
+  function gpHidden() { try { return JSON.parse(STORE.getItem(GP_HIDE_KEY) || "[]"); } catch (e) { return []; } }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".gp-del");
+    if (!b) return;
+    if (b.dataset.armed !== "1") {
+      b.dataset.armed = "1"; b.textContent = "Tap again to delete"; b.classList.add("armed");
+      setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = "Delete"; b.classList.remove("armed"); } }, 4000);
+      return;
+    }
+    const list = gpHidden(); if (!list.includes(b.dataset.key)) list.push(b.dataset.key);
+    STORE.setItem(GP_HIDE_KEY, JSON.stringify(list));
+    renderProspects();
+    if (!window.STORE_OK) { const n = $("gpNote"); if (n) { n.style.display = "block"; n.textContent = "This viewer can\u2019t save deletes, so " + b.dataset.name + " will come back next time. Open the copy on your Desktop instead, or tell me in chat to remove them for good."; } }
+  });
+  function renderLearning() {
+    const el = $("lnBody"); if (!el) return;
+    const l = data.learning || {};
+    $("lnCount").textContent = l.chatsStudied || 0;
+    if (!l.lastRead) { el.innerHTML = '<div class="cx-empty">Not studied yet.</div>'; return; }
+    const when = new Date(l.lastRead).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    el.innerHTML = '<div class="cx-row" style="align-items:flex-start;"><div><div class="cx-name">Last read: ' + escapeHTML(when) + '</div><div class="cx-sub">' + (l.chatsStudied || 0) + ' chats · ' + (l.messagesStudied || 0) + ' messages · ' + (l.daysStudied || 0) + ' day(s) of study · ' + (l.playbookLines || 0) + ' playbook lines</div>' + (l.latest ? '<div class="gp-why">' + escapeHTML(l.latest) + '</div>' : '') + '</div></div>';
+  }
+  function renderProspects() {
+    const el = $("gpList"); if (!el) return;
+    const hidden = gpHidden();
+    const list = (V().prospects || []).filter((x) => !hidden.includes(gpKey(x))).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    $("gpCount").textContent = list.length;
+    if (!list.length) { el.innerHTML = '<div class="cx-empty">No standout prospects yet.</div>'; return; }
+    const fmt = (iso) => iso ? parseISO(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
+    el.innerHTML = list.map((x) => {
+      const url = x.profile ? (String(x.profile).startsWith("http") ? x.profile : "https://www." + x.profile) : "";
+      const chat = x.chat ? (String(x.chat).startsWith("http") ? x.chat : "https://www." + x.chat) : (url || "");
+      const name = url ? '<a class="pro-link" href="' + escapeHTML(url) + '" target="_blank" rel="noopener">' + escapeHTML(x.name) + ' ↗</a>' : escapeHTML(x.name);
+      const sub = [x.headline, x.city, x.date ? "Flagged " + fmt(x.date) : ""].filter(Boolean).map(escapeHTML).join(" · ");
+      const openChat = chat ? '<a class="pro-link" href="' + escapeHTML(chat) + '" target="_blank" rel="noopener" style="font-size:0.8rem;white-space:nowrap;">Open chat ↗</a>' : '<span class="cx-sub" style="font-size:0.75rem;">No chat link yet</span>';
+      return '<div class="cx-row" style="align-items:flex-start;"><div><div class="cx-name">' + name + '</div><div class="cx-sub">' + sub + '</div>' + (x.why ? '<div class="gp-why">' + escapeHTML(x.why) + '</div>' : '') + '</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">' + openChat + '<span class="pro-status st-replied">Hot</span><button class="gp-del" data-key="' + escapeHTML(gpKey(x)) + '" data-name="' + escapeHTML(x.name) + '">Delete</button></div></div>';
+    }).join("");
+  }
+  function renderPros() {
+    const card = $("proCard");
+    card.style.display = "none";
+    if (track !== "pros") return;
+    const people = ((data.professionals || {}).people || []).slice().sort((a, b) => String(b.messaged || b.added || "").localeCompare(String(a.messaged || a.added || "")));
+    $("proCount").textContent = people.length;
+    $("kpiYourTurn").textContent = people.filter((x) => x.status === "messaged").length;
+    const el = $("proList");
+    if (!people.length) { el.innerHTML = '<div class="cx-empty">No professionals added yet. Each one shows up here as soon as I connect and send the first message.</div>'; return; }
+    const fmt = (iso) => iso ? parseISO(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
+    el.innerHTML = people.map((x) => {
+      const st = x.status || "pending";
+      const label = st === "messaged" ? "Your turn" : st === "replied" ? "Replied" : st === "waiting" ? "Waiting on them" : "Request sent";
+      const cls = st === "messaged" ? "st-messaged" : st === "replied" ? "st-replied" : st === "waiting" ? "st-waiting" : "st-pending";
+      const sub = [x.profession, x.city, x.messaged ? "Hi sent " + fmt(x.messaged) : "Added " + fmt(x.added)].filter(Boolean).map(escapeHTML).join(" · ");
+      const url = x.profile ? (String(x.profile).startsWith("http") ? x.profile : "https://www." + x.profile) : "";
+      const name = url ? '<a class="pro-link" href="' + escapeHTML(url) + '" target="_blank" rel="noopener">' + escapeHTML(x.name) + ' ↗</a>' : escapeHTML(x.name);
+      return '<div class="cx-row"><div><div class="cx-name">' + name + '</div><div class="cx-sub">' + sub + '</div></div><span class="pro-status ' + cls + '">' + label + '</span></div>';
+    }).join("");
+  }
+  function renderToday() {
+    const day = getDay(V(), viewDate);
+    $("todayLabel").textContent = formatLabel(viewDate);
+    $("kpiAdds").textContent = day.peopleAdded;
+    $("kpiAccepted").textContent = day.requestsAccepted || 0;
+    $("kpiAcceptRate").textContent = day.peopleAdded > 0 ? Math.round(((day.requestsAccepted || 0) / day.peopleAdded) * 100) + "% of today's adds" : "New connections";
+    $("kpiTexts").textContent = day.textsSent;
+    $("kpiActive").textContent = day.activeChats;
+    { const g = $("kpiGP"); if (g) { const hid = (typeof gpHidden === "function") ? gpHidden() : []; g.textContent = (V().prospects || []).filter((x) => !hid.includes(gpKey(x))).length; } }
+  }
+
+  function monthKey(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+
+  function sumMonth(ym) {
+    let adds = 0, texts = 0, active = 0, contacts = 0, emails = 0, meetings = 0, days = 0;
+    Object.keys(V().days).forEach((iso) => {
+      if (!iso.startsWith(ym)) return;
+      const d = getDay(V(), iso);
+      adds += d.peopleAdded; texts += d.textsSent; active += d.activeChats; contacts += d.contactsExchanged; emails += (d.emailsShared||0); meetings += (d.meetingsFixed||0);
+      days += 1;
+    });
+    return { adds, texts, active, contacts, emails, meetings, days };
+  }
+
+  // ---- Trends (same reporting as the Instagram and Facebook Stats apps) ----
+  let trendMode = "week";
+  let periodOffset = 0; // 0 = current, -1 = previous ...
+  let filt = "prospects"; // prospects (Main) | pros | combined; follows the Main/Professionals toggle
+  const tToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
+  const tD = (s) => new Date(s + "T12:00:00Z"), tF = (d) => d.toISOString().slice(0, 10);
+  const tAdd = (s, n) => { const d = tD(s); d.setUTCDate(d.getUTCDate() + n); return tF(d); };
+  const tNice = (iso) => tD(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
+  const TK = ["adds", "accepted", "texts", "active"];
+  const tracksOf = (f) => (f === "combined" ? ["prospects", "pros"] : [f]);
+  const dsOf = (t) => (t === "pros" ? (data.professionals || { days: {} }) : data);
+  function rowT(t, iso) {
+    const v = getDay({ days: dsOf(t).days || {} }, iso);
+    return { adds: v.peopleAdded || 0, accepted: v.requestsAccepted || 0, texts: v.textsSent || 0, active: v.activeChats || 0 };
+  }
+  function rowF(f, iso) { return tracksOf(f).reduce((r, t) => { const x = rowT(t, iso); TK.forEach((k) => (r[k] += x[k])); return r; }, { adds: 0, accepted: 0, texts: 0, active: 0 }); }
+  const goalOf = (f) => tracksOf(f).reduce((s, t) => s + (dsOf(t).targetAdds != null ? dsOf(t).targetAdds : (data.targetAdds || 10)), 0);
+  const allDays = (f) => [...new Set(tracksOf(f).flatMap((t) => Object.keys(dsOf(t).days || {})))].sort();
+  function prospectsIn(f, from, to) {
+    const hid = gpHidden();
+    return tracksOf(f).reduce((n, t) => n + (dsOf(t).prospects || []).filter((x) => !hid.includes(gpKey(x)) && (!x.date || (x.date >= from && x.date <= to))).length, 0);
+  }
+  function tStartOfWeek(s) { const dow = (tD(s).getUTCDay() + 6) % 7; return tAdd(s, -dow); }
+  function periodRange(mode, offset) {
+    const td = tToday();
+    if (mode === "week") { const s = tAdd(tStartOfWeek(td), offset * 7); return { from: s, to: tAdd(s, 6) }; }
+    const [y, m] = td.split("-").map(Number);
+    if (mode === "month") { const a = new Date(Date.UTC(y, m - 1 + offset, 1)); return { from: tF(a), to: tF(new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + 1, 0))) }; }
+    return { from: (y + offset) + "-01-01", to: (y + offset) + "-12-31" };
+  }
+  function periodLabel(mode, r, offset) {
+    if (mode === "week") { const base = tNice(r.from) + " – " + tNice(r.to); return offset === 0 ? "This week · " + base : base; }
+    if (mode === "month") return tD(r.from).toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
+    return r.from.slice(0, 4);
+  }
+  function sumRange(from, to, f) {
+    f = f || filt;
+    const out = { adds: 0, accepted: 0, texts: 0, active: 0, days: 0, hit: 0 }, g = goalOf(f);
+    allDays(f).forEach((iso) => {
+      if (iso < from || iso > to) return;
+      const v = rowF(f, iso); TK.forEach((k) => (out[k] += v[k])); out.days++; if (g && v.adds >= g) out.hit++;
+    });
+    return out;
+  }
+  function streaks() {
+    const g = goalOf(filt), td = tToday(), days = allDays(filt); let cur = 0, best = 0, run = 0;
+    if (days.length && g) { let d = days[0]; while (d <= td) { if (rowF(filt, d).adds >= g) { run++; best = Math.max(best, run); } else run = 0; d = tAdd(d, 1); } }
+    let d = td; if (g && rowF(filt, d).adds < g) d = tAdd(d, -1);
+    while (g && rowF(filt, d).adds >= g && d >= "2000") { cur++; d = tAdd(d, -1); }
+    return { cur, best };
+  }
+  function drawBars(containerId, points) {
+    const el = $(containerId);
+    el.innerHTML = "";
+    const max = Math.max(1, ...points.map((p) => p.v));
+    points.forEach((p) => {
+      const col = document.createElement("div"); col.className = "bar-col";
+      const em = document.createElement("em"); em.textContent = p.v || "";
+      const bar = document.createElement("div"); bar.className = "bar";
+      bar.style.height = Math.max(2, Math.round((p.v / max) * 80)) + "%";
+      bar.title = p.label + ": " + p.v;
+      const lab = document.createElement("div"); lab.className = "d"; lab.textContent = p.short;
+      col.appendChild(em); col.appendChild(bar); col.appendChild(lab); el.appendChild(col);
+    });
+  }
+  function seriesFor(field) {
+    const n = trendMode === "year" ? 3 : 12, pts = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const off = periodOffset - i, r = periodRange(trendMode, off), s = sumRange(r.from, r.to);
+      const short = trendMode === "week" ? (+r.from.slice(5, 7)) + "/" + (+r.from.slice(8)) : trendMode === "month" ? tD(r.from).toLocaleDateString(undefined, { month: "short", timeZone: "UTC" }) : r.from.slice(0, 4);
+      pts.push({ v: s[field], label: periodLabel(trendMode, r, off), short });
+    }
+    return pts;
+  }
+
+  function renderTrends() {
+    document.querySelectorAll("#filterSegT .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === filt));
+    const r = periodRange(trendMode, periodOffset), s = sumRange(r.from, r.to), g = goalOf(filt), st = streaks();
+    $("periodTitle").textContent = periodLabel(trendMode, r, periodOffset);
+    $("pAdds").textContent = s.adds; $("pAccepted").textContent = s.accepted; $("pTexts").textContent = s.texts; $("pActive").textContent = s.active;
+    $("pDays").textContent = s.days;
+    $("pAcceptRate").textContent = pct(s.accepted, s.adds);
+    $("pReplyRate").textContent = pct(s.active, s.texts);
+    $("pHit").textContent = s.hit; $("pStreak").textContent = st.cur + " d"; $("pBest").textContent = st.best + " d";
+    const periodDays = Math.round((tD(r.to) - tD(r.from)) / 86400000) + 1;
+    $("pProjection").textContent = "Goal " + g + " adds/day × " + periodDays + " days = " + (g * periodDays) + " · Actual: " + s.adds;
+    const unit = trendMode === "week" ? "last 12 weeks" : trendMode === "month" ? "last 12 months" : "last 3 years";
+    $("chartTitle1").textContent = "Adds · " + unit;
+    $("chartTitle2").textContent = "Requests accepted · " + unit;
+    $("chartTitle3").textContent = "Texts sent · " + unit;
+    $("chartTitle4").textContent = "Active chats · " + unit;
+    drawBars("chartA", seriesFor("adds"));
+    drawBars("chartB", seriesFor("accepted"));
+    drawBars("chartC", seriesFor("texts"));
+    drawBars("chartD", seriesFor("active"));
+    const a = sumRange("0000-01-01", "9999-12-31");
+    $("allTime").textContent = a.adds + " adds · " + a.accepted + " accepted (" + pct(a.accepted, a.adds) + ") · " + a.texts + " texts · " + a.active + " active chats · " + prospectsIn(filt, "0000-01-01", "9999-12-31") + " good prospects";
+    const target = V().targetAdds || 10;
+    const proj = $("projection");
+    if (proj) {
+      const mr = periodRange("month", 0); const ms = sumRange(mr.from, mr.to, track);
+      const dim = +mr.to.slice(8);
+      proj.textContent = "At " + target + " adds/day × " + dim + " days ≈ " + (target * dim) + " adds this month. Logged so far: " + ms.adds + ".";
+    }
+    const tIn = $("inTarget"); if (tIn) tIn.value = target;
+  }
+
+  function renderHistory() {
+    const list = $("historyList");
+    const keys = Object.keys(V().days).sort().reverse();
+    if (!keys.length) {
+      list.innerHTML = '<div class="empty">No days logged yet. Save today’s numbers on the Today tab.</div>';
+      return;
+    }
+    list.innerHTML = keys.map((iso) => {
+      const d = getDay(V(), iso);
+      if (track === "pros") return '<div class="hist-row"><div class="left">' + formatLabel(iso) + '</div><div class="right">+' + d.peopleAdded + ' added · ' + (d.requestsAccepted||0) + ' accepted</div></div>';
+      return '<div class="hist-row"><div class="left">' + formatLabel(iso) + '</div><div class="right">+' + d.peopleAdded + ' added · ' + (d.requestsAccepted||0) + ' accepted · ' + d.textsSent + ' texts<br>' + d.activeChats + ' active</div></div>';
+    }).join("");
+  }
+
+  function showScreen(name) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+    document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+    $("screen-" + name).classList.add("active");
+    const navBtn = document.querySelector('.nav button[data-screen="' + name + '"]');
+    if (navBtn) navBtn.classList.add("active");
+    if (name === "today") renderToday();
+    if (name === "trends") renderTrends();
+    if (name === "history") renderHistory();
+    if (name === "settings") renderTrends();
+  }
+
+
+  $("prevDay").addEventListener("click", () => {
+    const d = parseISO(viewDate); d.setDate(d.getDate() - 1); viewDate = todayISO(d); renderToday();
+  });
+  $("nextDay").addEventListener("click", () => {
+    const d = parseISO(viewDate); d.setDate(d.getDate() + 1);
+    if (todayISO(d) > todayISO()) return;
+    viewDate = todayISO(d); renderToday();
+  });
+
+  document.querySelectorAll("#trackSeg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#trackSeg .seg-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      track = b.dataset.track; filt = track;
+      document.body.classList.toggle("pros", track === "pros");
+      document.querySelector(".brand .sub").textContent = track === "pros" ? "Professionals connected · accountants, mortgage & real estate agents" : "Prospecting KPIs";
+      renderToday(); renderContacts(); renderProspects(); renderLearning(); renderPros(); renderTrends(); renderHistory();
+    });
+  });
+  document.querySelectorAll("#trendSeg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#trendSeg .seg-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      trendMode = b.dataset.mode; periodOffset = 0; renderTrends();
+    });
+  });
+  document.querySelectorAll("#filterSegT .seg-btn").forEach((b) => b.addEventListener("click", () => { filt = b.dataset.f; renderTrends(); }));
+  $("prevPeriod").addEventListener("click", () => { periodOffset -= 1; renderTrends(); });
+  $("nextPeriod").addEventListener("click", () => { if (periodOffset < 0) { periodOffset += 1; renderTrends(); } });
+  document.querySelectorAll(".nav button").forEach((b) => {
+    b.addEventListener("click", () => showScreen(b.dataset.screen));
+  });
+  $("btnSettings").addEventListener("click", () => showScreen("settings"));
+
+  $("btnSaveTarget").addEventListener("click", () => {
+    data.targetAdds = Math.max(0, parseInt($("inTarget").value || "10", 10));
+    save(data); renderTrends(); toast("Target saved");
+  });
+
+  $("btnExport").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "linkedin-pulse-" + todayISO() + ".json";
+    a.click();
+    toast("Exported");
+  });
+  $("btnImport").addEventListener("click", () => $("fileImport").click());
+  $("fileImport").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        if (!imported.days) throw new Error("bad");
+        data = imported;
+        data.contacts = mergeCx(imported.contacts || [], "prospects");
+        data.professionals = data.professionals || { days: {}, contacts: [] };
+        data.professionals.people = ((imported.professionals || {}).people) || [];
+        data.professionals.contacts = mergeCx(((imported.professionals) || {}).contacts || [], "pros");
+        if (data.targetAdds == null) data.targetAdds = 10;
+        save(data);
+        renderToday(); renderTrends(); renderHistory();
+        toast("Imported");
+      } catch (err) { toast("Import failed"); }
+    };
+    reader.readAsText(file);
+  });
+  $("btnClear").addEventListener("click", () => {
+    if (!confirm("Clear daily stats? (Contacts list is permanent and stays.)")) return;
+    data = { days: {}, targetAdds: 10, contacts: loadCx("prospects"), professionals: { days: {}, contacts: loadCx("pros") } };
+    save(data);
+    renderToday(); renderTrends(); renderHistory();
+    toast("Cleared");
+  });
+
+
+
+  // Prefer companion data.json written by the LinkedIn Manager (view-only)
+  async function tryLoadRemote() {
+    try {
+      let remote = window.PULSE_DATA;
+      try {
+        const res = await fetch("data.json?ts=" + Date.now(), { cache: "no-store" });
+        if (res.ok) remote = await res.json();
+      } catch (e) {}
+      if (remote && remote.days) {
+        data = remote;
+        if (data.targetAdds == null) data.targetAdds = 10;
+        data.contacts = mergeCx(remote.contacts || [], "prospects");
+        data.professionals = data.professionals || { days: {}, contacts: [] };
+        data.professionals.people = ((remote.professionals || {}).people) || [];
+        data.professionals.contacts = mergeCx(((remote.professionals) || {}).contacts || [], "pros");
+        save(data);
+        renderToday(); renderContacts(); renderProspects(); renderLearning(); renderPros(); renderTrends(); renderHistory();
+      }
+    } catch (e) {}
+  }
+  tryLoadRemote();
+
+  renderToday();
+  renderContacts();
+  renderProspects();
+  renderLearning();
+  renderPros();
+  if (location.hash === "#pros") { const b = document.querySelector('#trackSeg [data-track="pros"]'); if (b) b.click(); }
+})();
+</script>
+<div id="appVersion" style="text-align:center;font-size:11px;color:#64748b;padding:14px 0 28px;">App version: Oct 9, 4:00 PM (no Contacts section)</div>
+</body>
+</html>

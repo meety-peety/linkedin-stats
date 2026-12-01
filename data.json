@@ -386,7 +386,8 @@
     },
     "2026-12-01": {
       "textsSent": 2,
-      "requestsAccepted": 2
+      "requestsAccepted": 2,
+      "peopleAdded": 10
     }
   },
   "contacts": [
@@ -594,6 +595,9 @@
         "peopleAdded": 2
       },
       "2026-11-30": {
+        "peopleAdded": 2
+      },
+      "2026-12-01": {
         "peopleAdded": 2
       }
     },
@@ -1266,6 +1270,24 @@
         "profile": "https://www.linkedin.com/in/raymond-huang-02a8911a9/",
         "headline": "Mortgage Consultant, King Lending Capital",
         "added": "2026-11-30"
+      },
+      {
+        "name": "Abhishek Sharma, CPA",
+        "status": "pending",
+        "industry": "accountant",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/abhishek-sharma-cpa-0b012614a/",
+        "headline": "Accountant / Realtor / Broker",
+        "added": "2026-12-01"
+      },
+      {
+        "name": "Mario Middonti",
+        "status": "pending",
+        "industry": "lawyer",
+        "city": "Vaughan",
+        "profile": "https://www.linkedin.com/in/mariomiddonti/",
+        "headline": "Lawyer",
+        "added": "2026-12-01"
       }
     ],
     "prospects": [

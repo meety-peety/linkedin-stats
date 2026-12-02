@@ -391,7 +391,9 @@
       "activeChats": 2
     },
     "2026-12-02": {
-      "textsSent": 2
+      "textsSent": 4,
+      "peopleAdded": 10,
+      "requestsAccepted": 1
     }
   },
   "contacts": [
@@ -602,6 +604,9 @@
         "peopleAdded": 2
       },
       "2026-12-01": {
+        "peopleAdded": 2
+      },
+      "2026-12-02": {
         "peopleAdded": 2
       }
     },
@@ -1292,6 +1297,24 @@
         "profile": "https://www.linkedin.com/in/mariomiddonti/",
         "headline": "Lawyer",
         "added": "2026-12-01"
+      },
+      {
+        "name": "Tina A. McQuaid",
+        "status": "pending",
+        "industry": "real estate",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/tinamcquaid/",
+        "headline": "Real Estate Professional | The Frugal Realtor | Mississauga & Oakville",
+        "added": "2026-12-02"
+      },
+      {
+        "name": "Chris Elder",
+        "status": "pending",
+        "industry": "real estate",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/chriselder1/",
+        "headline": "Realtor, Right At Home Realty",
+        "added": "2026-12-02"
       }
     ],
     "prospects": [

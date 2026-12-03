@@ -396,7 +396,9 @@
       "requestsAccepted": 1
     },
     "2026-12-03": {
-      "textsSent": 3
+      "textsSent": 5,
+      "peopleAdded": 10,
+      "requestsAccepted": 2
     }
   },
   "contacts": [
@@ -611,6 +613,11 @@
       },
       "2026-12-02": {
         "peopleAdded": 2
+      },
+      "2026-12-03": {
+        "peopleAdded": 2,
+        "requestsAccepted": 1,
+        "textsSent": 1
       }
     },
     "contacts": [
@@ -1303,7 +1310,7 @@
       },
       {
         "name": "Tina A. McQuaid",
-        "status": "pending",
+        "status": "accepted",
         "industry": "real estate",
         "city": "Mississauga",
         "profile": "https://www.linkedin.com/in/tinamcquaid/",
@@ -1318,6 +1325,24 @@
         "profile": "https://www.linkedin.com/in/chriselder1/",
         "headline": "Realtor, Right At Home Realty",
         "added": "2026-12-02"
+      },
+      {
+        "name": "Navtej Singh",
+        "status": "pending",
+        "industry": "mortgage",
+        "city": "Brampton",
+        "profile": "https://www.linkedin.com/in/navtej-sidhu-3b7ab149/",
+        "headline": "Mortgage Broker, TMG The Mortgage Group",
+        "added": "2026-12-03"
+      },
+      {
+        "name": "Kevin S. George",
+        "status": "pending",
+        "industry": "mortgage",
+        "city": "Greater Toronto Area",
+        "profile": "https://www.linkedin.com/in/kevinsgeorge/",
+        "headline": "Real Estate Broker & Mortgage Broker, Mortgage Alliance",
+        "added": "2026-12-03"
       }
     ],
     "prospects": [

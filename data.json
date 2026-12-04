@@ -399,6 +399,11 @@
       "textsSent": 14,
       "peopleAdded": 10,
       "requestsAccepted": 2
+    },
+    "2026-12-04": {
+      "textsSent": 2,
+      "peopleAdded": 0,
+      "requestsAccepted": 0
     }
   },
   "contacts": [
@@ -1310,12 +1315,14 @@
       },
       {
         "name": "Tina A. McQuaid",
-        "status": "chatting",
+        "status": "employed",
         "industry": "real estate",
         "city": "Mississauga",
         "profile": "https://www.linkedin.com/in/tinamcquaid/",
         "headline": "Real Estate Professional | The Frugal Realtor | Mississauga & Oakville",
-        "added": "2026-12-02"
+        "added": "2026-12-02",
+        "profession": "Real estate agent under a brokerage (not own team)",
+        "chat": "https://www.linkedin.com/messaging/thread/2-ZDZlNTgxYTAtYzRlOS00NDE3LTk4NWEtMTAyY2U3OTgxZjI4XzIwMA==/"
       },
       {
         "name": "Chris Elder",
@@ -1457,6 +1464,15 @@
       "profile": "",
       "headline": "Pharmacy assistant",
       "chat": "https://www.linkedin.com/messaging/thread/2-NDBiNDc4YzAtMTgzMi00ZGM2LWExMWMtZTk4YmUzN2IxN2NjXzAxMA==/"
+    },
+    {
+      "name": "Abdul Samad",
+      "date": "2026-12-04",
+      "why": "New add (Nov 26), software engineer (full-stack & edge AI) in Mississauga, ~2 years in Canada; built rapport over his computer vision project; said his Canada experience has been a little rough but catching up; we empathized and asked what made it rough (step e BAD path).",
+      "via": "LinkedIn",
+      "profile": "https://www.linkedin.com/in/abdul-samad-945849338/",
+      "headline": "Software Engineer | Full-Stack & Edge AI",
+      "chat": "https://www.linkedin.com/messaging/thread/2-OTYyMjA3ZDUtYzZmNC00YTEyLWI4YjktYjgzNzFiMTg0ZDM3XzEwMA==/"
     }
   ],
   "learning": {

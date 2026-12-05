@@ -406,9 +406,9 @@
       "requestsAccepted": 0
     },
     "2026-12-05": {
-      "textsSent": 1,
-      "peopleAdded": 0,
-      "requestsAccepted": 0
+      "textsSent": 3,
+      "peopleAdded": 10,
+      "requestsAccepted": 2
     }
   },
   "contacts": [
@@ -628,6 +628,9 @@
         "peopleAdded": 2,
         "requestsAccepted": 1,
         "textsSent": 1
+      },
+      "2026-12-05": {
+        "peopleAdded": 2
       }
     },
     "contacts": [
@@ -1355,6 +1358,24 @@
         "profile": "https://www.linkedin.com/in/kevinsgeorge/",
         "headline": "Real Estate Broker & Mortgage Broker, Mortgage Alliance",
         "added": "2026-12-03"
+      },
+      {
+        "name": "Nabeel Shaikh",
+        "status": "pending",
+        "industry": "tax",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/nabeel-shaikh-2a9374107/",
+        "headline": "Owner & Tax Consultant at Tax and Accounting Experts | MBA",
+        "added": "2026-12-05"
+      },
+      {
+        "name": "Jagpreet Singh Bhinder",
+        "status": "pending",
+        "industry": "immigration",
+        "city": "Brampton",
+        "profile": "https://www.linkedin.com/in/jagpreet-singh-bhinder-4857aa43/",
+        "headline": "Director and RCIC at Trutalk Immigration",
+        "added": "2026-12-05"
       }
     ],
     "prospects": [

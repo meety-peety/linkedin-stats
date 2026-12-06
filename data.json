@@ -410,7 +410,11 @@
       "peopleAdded": 10,
       "requestsAccepted": 2
     },
-    "2026-12-06": 2
+    "2026-12-06": {
+      "textsSent": 5,
+      "peopleAdded": 10,
+      "requestsAccepted": 3
+    }
   },
   "contacts": [
     {
@@ -631,6 +635,9 @@
         "textsSent": 1
       },
       "2026-12-05": {
+        "peopleAdded": 2
+      },
+      "2026-12-06": {
         "peopleAdded": 2
       }
     },
@@ -1377,6 +1384,24 @@
         "profile": "https://www.linkedin.com/in/jagpreet-singh-bhinder-4857aa43/",
         "headline": "Director and RCIC at Trutalk Immigration",
         "added": "2026-12-05"
+      },
+      {
+        "name": "Sarosh Zafar CPA, CGA, FCCA",
+        "status": "pending",
+        "industry": "accountant",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/sarosh-zafar-cpa-cga-fcca-05816841/",
+        "headline": "Managing Partner @ Sapere CPA",
+        "added": "2026-12-06"
+      },
+      {
+        "name": "Yousuf Mughal CPA, FCCA, CFE",
+        "status": "pending",
+        "industry": "accountant",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/mymughal/",
+        "headline": "Partner Axil Alliance CPA",
+        "added": "2026-12-06"
       }
     ],
     "prospects": [

@@ -414,6 +414,11 @@
       "textsSent": 7,
       "peopleAdded": 10,
       "requestsAccepted": 3
+    },
+    "2026-12-07": {
+      "textsSent": 6,
+      "peopleAdded": 10,
+      "requestsAccepted": 5
     }
   },
   "contacts": [
@@ -638,6 +643,9 @@
         "peopleAdded": 2
       },
       "2026-12-06": {
+        "peopleAdded": 2
+      },
+      "2026-12-07": {
         "peopleAdded": 2
       }
     },
@@ -1387,7 +1395,7 @@
       },
       {
         "name": "Sarosh Zafar CPA, CGA, FCCA",
-        "status": "pending",
+        "status": "chatting",
         "industry": "accountant",
         "city": "Mississauga",
         "profile": "https://www.linkedin.com/in/sarosh-zafar-cpa-cga-fcca-05816841/",
@@ -1402,6 +1410,24 @@
         "profile": "https://www.linkedin.com/in/mymughal/",
         "headline": "Partner Axil Alliance CPA",
         "added": "2026-12-06"
+      },
+      {
+        "name": "Harval Bassi",
+        "status": "pending",
+        "industry": "lawyer",
+        "city": "Mississauga",
+        "profile": "https://www.linkedin.com/in/harval-bassi-b9708415/",
+        "headline": "Criminal Defence Lawyer",
+        "added": "2026-12-07"
+      },
+      {
+        "name": "Anurag Sharma, Broker",
+        "status": "pending",
+        "industry": "real estate",
+        "city": "Brampton",
+        "profile": "https://www.linkedin.com/in/anurag-sharma-broker-36831129/",
+        "headline": "REALTOR, Homelife Silvercity Realty",
+        "added": "2026-12-07"
       }
     ],
     "prospects": [
